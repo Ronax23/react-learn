@@ -1,0 +1,27 @@
+{
+  "Register": [
+    {
+      "id": "9ebe",
+      "Name": "Bhavya",
+      "Lname": "Raheja",
+      "mail": "bhavya.raheja1998@gmail.com",
+      "Call": "7777777777"
+    },
+    {
+      "id": "b2cd",
+      "Name": "Bhavya",
+      "Lname": "Raheja",
+      "mail": "bhavya.raheja1998@gmail.com",
+      "Call": "8920720135",
+      "pass": "12345678"
+    },
+    {
+      "id": "2e87",
+      "Name": "KAVITA",
+      "Lname": "RAHEJA",
+      "mail": "kavita.raheja77@gmail.com",
+      "Call": "8700788581",
+      "pass": "12345677"
+    }
+  ]
+}

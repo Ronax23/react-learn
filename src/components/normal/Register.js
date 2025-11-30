@@ -1,12 +1,31 @@
 import React from 'react'
 import {useForm} from 'react-hook-form';
+import axios from 'axios';
+import {toast,ToastContainer}  from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 
 export default function Register() {
 
   const {register,handleSubmit, formState:{errors}}=useForm();
+  const nav=useNavigate();
+  // var jst=localStorage.setItem("name","hello");
+
+  
+
   const registerform = (er)=>{
     console.log(er);
     alert("Registered Successfully");
+    toast("Registered Successfully", {position: "top-left", type: "success"});
+    setTimeout(() => {
+      nav("/login");
+    }, 2000);
+    axios.post("http://localhost:4000/Register",er)
+    .then((response)=>{
+      
+    })
+    .catch((error)=>{
+      console.log(error);
+    })
 }
 const [gender,updateGender]=React.useState("female");
 
@@ -22,7 +41,7 @@ const [gender,updateGender]=React.useState("female");
 
               <div className="row ">
                 <div className="col-md-6 mb-4">
-
+                <ToastContainer/>
                   <div data-mdb-input-init className="form-outline">
                     <input type="text" id="firstName" className="form-control form-control-lg" {...register("Name", { required: true })} />
                     <label className="form-label" for="firstName">First Name</label>
@@ -86,19 +105,28 @@ const [gender,updateGender]=React.useState("female");
                   <div data-mdb-input-init className="form-outline">
                     <input type="email" id="emailAddress" className="form-control form-control-lg" {...register("mail",{required:true})} />
                     <label className="form-label" for="emailAddress">Email</label>
-                  {errors.mail && <span className='text-danger'>Enter Mobile Number</span>}
+                  {errors.mail && <span className='text-danger'>Enter Email Number</span>}
                   </div>
 
                 </div>
                 <div className="col-md-6 mb-4 pb-2">
 
                   <div data-mdb-input-init className="form-outline">
-                    <input type="tel" id="phoneNumber" className="form-control form-control-lg" {...register("Call",{required:true})} />
+                    <input type="number" id="phoneNumber" className="form-control form-control-lg" {...register("Call",{required:true,maxLength:10,minLength:10})} />
                     <label className="form-label" for="phoneNumber">Phone Number</label>
-                    {errors.Call && <span className='text-danger'>Enter Mobile Number</span>}
+                    {errors.Call?.type==="required" && <span className='text-danger'>Enter Mobile Number</span>}
+                    {errors.Call?.type==="minLength" && <span className='text-danger'>Min 10 Digit</span>}
+                    {errors.Call?.type==="maxLength" && <span className='text-danger'>Max 10 Digit</span>}
                   </div>
 
                 </div>
+                <div className="form-group col-md-6 my-4">
+    <label for="exampleInputPassword1">Password</label>
+   <input type="password" className="form-control" {...register("pass",{required:true, minLength:8,maxLength:20})}/>
+    {errors.pass?.type==="required" && <p className='text-danger'> password is required</p>}
+    {errors.pass?.type==="minLength" && <p className='text-success'> Min 8 Character</p>}
+    {errors.pass?.type==="maxLength" && <p className='text-danger'> Not More Than 20 Character</p>}
+  </div>
               </div>
 
               <div className="row">
